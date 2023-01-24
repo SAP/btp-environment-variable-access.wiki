@@ -8,7 +8,7 @@ Its main purpose is to relieve **library and framework developers** from inventi
 This library is **not meant** to be used by application developers directly in most cases.
 Instead, applications should leverage libraries and frameworks (such as the [SAP Cloud SDK for Java](https://sap.github.io/cloud-sdk/docs/java/overview-cloud-sdk-for-java) or [SAP CAP](https://cap.cloud.sap/docs/java/)) that are already built on-top of this library.
 
-## Support Environments
+## Supported Environments
 
 Besides defining an abstract way of how applications can access Service Bindings, this library also comes with a few default implementations that include support for the following environments:
 
