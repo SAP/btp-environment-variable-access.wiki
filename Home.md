@@ -10,7 +10,10 @@ Instead, applications should leverage libraries and frameworks (such as the [SAP
 
 ## Supported Environments
 
-Besides defining an abstract way of how applications can access Service Bindings, this library also comes with a few default implementations that include support for the following environments:
+The Service Binding Library is structured in a way that implementing support for a specific environment should be a straight-forward task.
+That way, users are enabled and encouraged to support their own environments, in case there is no default implementation.
+
+Currently, following platforms are supported natively by the Service Binding Library: 
 
 1. [Cloud Foundry on the SAP Business Technology Platform](https://help.sap.com/docs/btp/sap-business-technology-platform/cloud-foundry-environment)
 2. K8s (e.g. [SAP Kyma](https://help.sap.com/docs/btp/sap-business-technology-platform/kyma-environment)) in combination with the [SAP BTP Service Operator](https://github.com/SAP/sap-btp-service-operator)
