@@ -24,4 +24,5 @@ In other words: Applications can be deployed in either of those environments wit
 
 ## Further Reading
 
+1. [Fundamental Concepts](https://github.com/SAP/btp-environment-variable-access/wiki/Fundamentals)
 
