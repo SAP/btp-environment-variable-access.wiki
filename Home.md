@@ -11,7 +11,7 @@ Instead, applications should leverage libraries and frameworks (such as the [SAP
 ## Supported Environments
 
 The Service Binding Library is structured in a way that implementing support for a specific environment should be a straight-forward task.
-That way, users are enabled and encouraged to support their own environments, in case there is no default implementation.
+Thus, users are enabled and encouraged to support their own environments, in case there is no default implementation.
 
 Currently, following platforms are supported natively by the Service Binding Library: 
 
