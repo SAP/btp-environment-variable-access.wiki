@@ -1,6 +1,6 @@
 ## Overview
 
-The SAP BTP Environment Variable Access Library for Java (also referred to as the _"Service Binding Library"_) provides a standardized, platform-agnostic representation of a _[Service Binding](TODO: link to definition)_.
+The SAP BTP Environment Variable Access Library for Java (also referred to as the _"Service Binding Library"_) provides a standardized, platform-agnostic representation of a _[Service Binding](https://github.com/SAP/btp-environment-variable-access/wiki/Fundamentals#service-binding)_.
 Additionally, it also defines an equally agnostic way of getting access to Service Bindings that are available to the application.
 
 Its main purpose is to relieve **library and framework developers** from inventing their own Service Binding abstraction and the corresponding logic of loading those from the environment.
