@@ -6,3 +6,13 @@ The [`ServiceBinding` interface](https://github.com/SAP/btp-environment-variable
 It allows accessing arbitrary properties using a `String` key.
 Additionally, it provides convenience getter for commonly used properties, such as the name of the service, tags associated with the Service Binding, and the credentials needed for accessing the remote service.
 
+## Service Binding Accessor
+
+The [`ServiceBindingAccessor` interface](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/access-api/src/main/java/com/sap/cloud/environment/servicebinding/api/ServiceBindingAccessor.java) defines how applications can get a specific set of Service Bindings available to the application. 
+Each `ServiceBindingAccessor` implementation should focus on providing access to **exactly one** type of Service Binding.
+
+For example, the [`VcapServicesServiceBindingAccessor`](https://github.com/SAP/btp-environment-variable-access/blob/main/sap-vcap-services/src/main/java/com/sap/cloud/environment/servicebinding/SapVcapServicesServiceBindingAccessor.java) is capable of parsing [Cloud Foundry's `VCAP_SERVICES`](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html#VCAP-SERVICES) structure for Service Bindings, but nothing else.
+
+Instances of `ServiceBindingAccessor` that enable parsing different types of Service Bindings can then be combined using the built-in [`ServiceBindingMerger`](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/access-api/src/main/java/com/sap/cloud/environment/servicebinding/api/ServiceBindingMerger.java), which is a `ServiceBindingAccessor` itself.
+That way, different environments can be supported with one "top level" `ServiceBindingAccessor`.
+
