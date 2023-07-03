@@ -63,3 +63,50 @@ These implementations should follow the same principals as the existing ones, wh
   the `DefaultServiceBindingAccessor` (
   and [the `ServiceBindingAccessor#getInstancesViaServiceLoader()`](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/access-api/src/main/java/com/sap/cloud/environment/servicebinding/api/ServiceBindingAccessor.java#L22-L50))
   implementation by default.
+
+## Best Practices
+
+This library is somewhat opinionated about the way it should be used.
+The following sections describe the best practices and recommendations for using the library.
+
+### Immutability
+
+The `ServiceBinding` interface is an immutable abstraction.
+This means that the data contained in a `ServiceBinding` instance cannot be changed after it has been created.
+
+As a consequence, operating on the same `ServiceBinding` instance for a longer period of time is not recommended as the
+contained data might be outdated (e.g. the service binding might have been rotated in the meantime).
+Instead, it is recommended to retrieve a fresh `ServiceBinding` instance from the `ServiceBindingAccessor` whenever
+the data is needed.
+
+### Caching
+
+As explained in the section above, it is recommended to retrieve a fresh `ServiceBinding` instance from the
+`ServiceBindingAccessor` whenever the data is needed.
+However, this does not mean that the `ServiceBindingAccessor` itself cannot cache the results of its operations.
+In fact, the library even comes
+with [the `SimpleServiceBindingCache`](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/access-api/src/main/java/com/sap/cloud/environment/servicebinding/api/SimpleServiceBindingCache.java),
+which can be used to cache the results of a `ServiceBindingAccessor` instance for a fixed amount of time.
+By default (i.e. within the `DefaultServiceBindingAccessor`), this cache is used to store the results of the
+underlying `ServiceBindingAccessor` for `5` minutes.
+That way, expensive operations (such as reading from the file system) are significantly reduced.
+
+### Instances vs. Static State
+
+This library focuses on instance-based state almost exclusively (the `DefaultServiceBindingAccessor` is the only
+exception).
+Doing so provides the following benefits:
+
+* It allows for more flexibility in terms of testing. For example, if APIs accept an instance of `ServiceBinding`
+  instead of always loading them from the `DefaultServiceBindingAccessor`, they can be tested in isolation (i.e. without
+  having to manipulate the static state of the `DefaultServiceBindingAccessor`).
+* It allows for more flexibility in terms of extensibility. If applications want to support a custom runtime, for
+  example, they don't need to change any existing code of this library but, instead, can just add more code from their
+  side. Everything else should just continue to work.
+
+### Composition over Inheritance
+
+This library uses a lot of composition instead of inheritance, especially in the `ServiceBindingAccessor` related
+classes.
+This is done to allow for more flexibility in terms of extensibility and should be adopted by applications that want to
+extend the functionality of this library.
