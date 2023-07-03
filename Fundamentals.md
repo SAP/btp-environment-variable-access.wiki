@@ -21,8 +21,8 @@ That way, different environments can be supported with one "top level" `ServiceB
 ```java
 ServiceBindingAccessor getCustomizedAccessor()
 {
-    final ServiceBindingAccessor vcapServicesAccessor = new SapVcapServicesServiceBindingAccessor();
-    final ServiceBindingAccessor localEnvironmentAccessor = new MyLocalEnvironmentServiceBindingAccessor();
+    ServiceBindingAccessor vcapServicesAccessor = new SapVcapServicesServiceBindingAccessor();
+    ServiceBindingAccessor localEnvironmentAccessor = new MyLocalEnvironmentServiceBindingAccessor();
 
     return new ServiceBindingMerger(Arrays.asList(vcapServicesAccessor, localEnvironmentAccessor), ServiceBindingMerger.KEEP_EVERYTHING);
 }
@@ -33,3 +33,31 @@ private static class MyLocalEnvironmentServiceBindingAccessor implements Service
 }
 ```
 
+## Typed Map / List View
+
+The [`ServiceBinding` interface](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/core-api/src/main/java/com/sap/cloud/environment/servicebinding/api/ServiceBinding.java) is a very low-level abstraction.
+As such, it is not meant for extensive data parsing.
+Instead, applications usually just pass `ServiceBinding` instances to more high-level APIs of libraries and frameworks without further inspecting the contained data - if they ever come into contact with the `ServiceBinding` at all.
+
+Sometimes, however, more complex or customized data extraction is actually needed.
+
+This is where [the `TypedMapView`](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/consumption-api/src/main/java/com/sap/cloud/environment/servicebinding/api/TypedMapView.java) and [the `TypedListView`](https://github.com/SAP/btp-environment-variable-access/blob/main/api-parent/consumption-api/src/main/java/com/sap/cloud/environment/servicebinding/api/TypedListView.java) come into play.
+These two classes provide a type-safe, **immutable** abstraction over the `ServiceBinding`.
+They do offer APIs for retrieving both primitive values (e.g. `getString(key)`) as well as complex, nested structures (e.g. `getTypeMapView(key)`).
+
+### Usage Example
+
+```java
+ServiceBinding binding;
+
+TypedMapView typedMapView = TypedMapView.of(binding);
+
+String myStringValue = typedMapView.getString("my-string-property");
+TypedListView myListValue = typedMapView.getListView("my-list-property");
+TypedMapView myMapValue = typedMapView.getMapView("my-map-property");
+
+// read credential properties
+TypedMapView credentialView = TypedMapView.ofCredentials(binding);
+String username = credentialView.getString("username");
+String password = credentialView.getString("password");
+```
